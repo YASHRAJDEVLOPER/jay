@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Chandra Next Level Gaming Cafe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{--bg:#0f1420;--card:#182033;--line:#2a3652;--fg:#eef2fb;--muted:#9fadca;--accent:#38d6c4;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:auto;padding-inline:16px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:12px}
+.logo{font:700 22px "Space Grotesk",sans-serif}
+.logo span,.price{color:var(--accent)}
+a{color:var(--accent)}
+.hero{padding-block:56px 32px}
+.hero h1{font-size:clamp(32px,6vw,54px);max-width:16ch}
+.hero p,.spec,.note{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.spec{margin:0;padding-left:18px;flex:1}
+.price{font:700 26px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+button,.btn{background:var(--accent);color:#06201d;border:0;border-radius:8px;padding:12px 18px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6}
+section{padding-block:32px}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#status{white-space:pre-wrap;overflow-wrap:anywhere}
+.hp{display:none}
+footer{border-top:1px solid var(--line);padding-block:24px}
+
+.hero{position:relative}
+body{background-image:linear-gradient(rgba(56,214,196,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,196,.06) 1px,transparent 1px);background-size:32px 32px}
+.tag{color:var(--accent);font-weight:600}
+.builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.parts{display:grid;gap:12px;min-width:0}
+.rig{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:16px;position:sticky;top:12px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.slot{border:1px dashed var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--muted)}
+.slot.on{border:1px solid var(--accent);color:var(--fg);box-shadow:0 0 12px rgba(56,214,196,.45)}
+#warn{color:#ffc46b;margin:8px 0;padding-left:18px}
+@media(max-width:700px){.rig{position:static}}
+
+.rig{box-shadow:0 0 32px color-mix(in srgb,var(--accent) 35%,transparent)}
+.slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"f1 f2 f3" "mb cpu ram" "mb cool ram" "gpu gpu gpu" "ssd hdd psu" "cab cab os" "mon mon kb" "spk wifi cam" "ups ups ups"}
+.slot{overflow-wrap:anywhere;min-width:0}
+.fan{justify-self:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);background:repeating-conic-gradient(var(--accent) 0 25deg,transparent 25deg 72deg);opacity:.25}
+.rig.on .fan{opacity:1;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rig.on .fan{animation:none}}
+.rgb{display:flex;gap:10px;margin-top:10px}
+.rgb button{width:32px;height:32px;padding:0;border-radius:50%}
+#screen{background:#04070d;border-radius:8px;padding:10px;margin:12px 0;font:13px/1.6 monospace;color:var(--accent);white-space:pre-wrap;min-height:64px}
+
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+@keyframes glow{to{background-position:200% 0}}
+@keyframes drift{to{background-position:32px 32px,32px 32px}}
+body{animation:drift 4s linear infinite}
+.hero>*{animation:rise .7s ease-out backwards}.hero h1{animation-delay:.1s;background:linear-gradient(90deg,var(--fg),var(--accent),var(--fg)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s ease-out backwards,glow 5s linear infinite}
+.card{animation:rise .6s ease-out backwards;transition:transform .25s,box-shadow .25s}
+.card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.24s}
+.card:hover{transform:translateY(-8px);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)}
+button,.btn{transition:transform .15s,filter .15s}button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.slot.on{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.hero h1{color:var(--fg);background:none}}
+.finder{position:static;margin-block:16px}
+.gpu{width:100%;height:150px;object-fit:contain}
+.gpu .blade{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+.card:hover .blade{animation-duration:.5s}
+.logo small{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.hero p.neon{color:var(--accent)}
+.neon{font:700 clamp(24px,6vw,44px) "Space Grotesk",sans-serif;margin:0;color:var(--accent);text-shadow:0 0 8px var(--accent),0 0 24px var(--accent);animation:flick 3s infinite}
+@keyframes flick{0%,92%,96%,100%{opacity:1}94%{opacity:.4}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:8px 12px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#06201d}
+.xp{height:12px;background:#04070d;border-radius:6px;overflow:hidden;margin-top:12px}
+.xp i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:width .4s}
+#xp{margin:6px 0;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Jay <span>Chandra</span><small>NEXT LEVEL GAMING CAFE</small></div><a class="btn" href="#order">Order now</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <p class="neon">NEXT LEVEL GAMING CAFE</p><p class="tag">Jay Chandra · Nashik, Maharashtra</p><h1>Build your PC part by part</h1>
+    <p>Choose your own parts or start from a ready build. Call or WhatsApp <a href="tel:+919011038985">+91 90110 38985</a>.</p><a class="btn" href="#finder">Find my PC</a>
+  </div>
+  <section aria-label="PCs for sale"><p class="note">Ready build prices are the sum of listed and estimated part prices. We confirm before you pay.</p><div class="grid" id="products"></div></section>
+  <section id="finder" class="rig finder">
+    <h2>✨ Find my PC in 10 seconds</h2>
+    <p class="note">Tell us your budget and we will fill the builder for you.</p>
+    <form id="find">
+      <label>I want it for<select id="use"><option value="work">Study and office work</option><option value="game">Gaming</option><option value="create">Video editing and design</option></select></label>
+      <label>My budget in rupees<input id="budget" type="number" min="0" step="1000" value="150000" required></label>
+      <button type="submit">Build it for me</button>
+      <p id="found" role="status"></p>
+    </form>
+  </section>
+  <section id="gpus">
+    <h2>All PC components</h2>
+    <p class="note">Pictures are illustrations. The actual product's look depends on the brand.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="gpuGrid"></div>
+  </section>
+  <section id="build">
+    <h2>PC builder</h2>
+    <p class="note">Processor, RAM, graphics card and NVMe SSD (1 TB and 2 TB) prices are based on Indian online listings from December 2026. Items marked (est.) are estimates. Prices change often, so we confirm before you pay.</p>
+    <div class="builder">
+      <div class="parts" id="parts"></div>
+      <aside class="rig">
+        <h3>Your virtual PC</h3>
+        <div class="rgb" id="rgb" aria-label="RGB light colour"></div>
+        <div class="xp"><i id="xpbar"></i></div><p id="xp" role="status"></p>
+        <div id="screen" role="status">Add parts, then press Power on.</div>
+        <button type="button" id="power">⏻ Power on</button>
+        <div class="slots" id="slots"></div>
+        <div class="price" id="buildTotal" aria-live="polite"></div>
+        <ul id="warn" aria-live="polite"></ul>
+        <button type="button" id="useBuild">Order this build</button>
+      </aside>
+    </div>
+  </section>
+  <section id="order">
+    <h2>Place your order</h2>
+    <p class="note">No online payment. We confirm your order by phone or email first.</p>
+    <form id="form">
+      <label>PC model<select id="model" name="PC model" required></select></label>
+      <label>Quantity<input id="qty" name="Quantity" type="number" min="1" max="20" value="1" required></label>
+      <p class="price" id="total" aria-live="polite"></p>
+      <label>Your name<input id="name" name="Name" autocomplete="name" required></label>
+      <label>Phone number<input id="phone" name="Phone" type="tel" autocomplete="tel" pattern="[0-9+ \-]{10,15}" required></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Delivery address with PIN code<textarea id="address" name="Address" rows="3" autocomplete="street-address" required></textarea></label>
+      <label>Any other part or request (tell us the model you want)<textarea id="notes" name="Notes" rows="2"></textarea></label>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off">
+      <button id="send" type="submit">Send order</button>
+      <a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/919011038985">Ask on WhatsApp</a>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap">Jay Chandra Next Level Gaming Cafe · Nashik, Maharashtra, India · <a href="tel:+919011038985">+91 90110 38985</a> · <a href="mailto:jaychandra55551@gmail.com">jaychandra55551@gmail.com</a></div></footer>
+<script>
+const EMAIL = "jaychandra55551@gmail.com";
+// Change the names, parts and prices here to match what you really sell.
+const PCS = [
+  {name:"Starter Gaming PC", price:88432, parts:["AMD Ryzen 5 5600","B550 (AM4, DDR4)","16 GB DDR4","Intel Arc B580","500 GB NVMe SSD","550 W Bronze","Airflow mid tower"]},
+  {name:"Gaming PC", price:141209, parts:["AMD Ryzen 5 9600X","B850 (AM5, DDR5)","Air cooler","16 GB DDR5","NVIDIA RTX 5060","1 TB NVMe SSD","750 W Gold","Airflow mid tower"]},
+  {name:"Creator PC", price:268146, parts:["AMD Ryzen 7 9800X3D","B850 (AM5, DDR5)","360 mm liquid cooler","32 GB DDR5","NVIDIA RTX 5070","2 TB NVMe SSD","750 W Gold","Airflow mid tower"]}
+];
+const $ = id => document.getElementById(id);
+const rs = n => "₹" + n.toLocaleString("en-IN");
+PCS.forEach((pc, i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `<h3>${pc.name}</h3><ul class="spec">${pc.parts.map(p => `<li>${p}</li>`).join("")}</ul><div class="price">${rs(pc.price)}</div><button type="button">Order ${pc.name}</button>`;
+  card.querySelector("button").onclick = () => { $("model").value = i; total(); $("order").scrollIntoView(); };
+  $("products").append(card);
+  $("model").add(new Option(pc.name, i));
+});
+
+// Parts and sample prices: edit to match your stock. s=socket, m=memory type, w=watts
+const o=(n,p,x={})=>({n,p,...x});
+const PARTS={
+ "Processor":[o("AMD Ryzen 5 5600",12643,{s:"AM4",w:65,nog:1}),o("Intel Core i5-14400F",14599,{s:"LGA1700",w:150,nog:1}),o("AMD Ryzen 5 9600X",17997,{s:"AM5",w:90,nc:1}),o("AMD Ryzen 7 9800X3D",45296,{s:"AM5",w:160,nc:1}),o("AMD Ryzen 9 9950X3D",65993,{s:"AM5",w:230,nc:1}),o("Intel Core Ultra 5 245K",19990,{s:"LGA1851",w:160,nc:1}),o("Intel Core Ultra 9 285K",51399,{s:"LGA1851",w:250,nc:1})],
+ "Motherboard":[o("B550 (AM4, DDR4)",9500/*est*/,{s:"AM4",m:"DDR4"}),o("B760 (LGA1700, DDR4)",10500/*est*/,{s:"LGA1700",m:"DDR4"}),o("B850 (AM5, DDR5)",18000/*est*/,{s:"AM5",m:"DDR5"}),o("X870E (AM5, DDR5)",38000/*est*/,{s:"AM5",m:"DDR5"}),o("B860 (LGA1851, DDR5)",16000/*est*/,{s:"LGA1851",m:"DDR5"}),o("Z890 (LGA1851, DDR5)",28000/*est*/,{s:"LGA1851",m:"DDR5"})],
+ "CPU cooler":[o("Air cooler",2500/*est*/),o("240 mm liquid cooler",7500/*est*/),o("360 mm liquid cooler",12000/*est*/)],
+ "RAM":[o("16 GB DDR4",10500,{m:"DDR4"}),o("32 GB DDR4",24500,{m:"DDR4"}),o("16 GB DDR5",25399,{m:"DDR5"}),o("32 GB DDR5",56981,{m:"DDR5"}),o("64 GB DDR5",110000/*est*/,{m:"DDR5"})],
+ "Graphics card":[o("Intel Arc B580",42589,{w:190}),o("NVIDIA RTX 5060",50999,{w:145}),o("AMD RX 9060 XT",46598,{w:180}),o("NVIDIA RTX 5070",95770,{w:250}),o("AMD RX 9070 XT",107000,{w:305}),o("NVIDIA RTX 5080",217499,{w:360}),o("NVIDIA RTX 5090",826000,{w:575})],
+ "SSD":[o("500 GB NVMe SSD",5000/*est*/),o("1 TB NVMe SSD",14314),o("2 TB NVMe SSD",28099)],
+ "Hard disk":[o("1 TB HDD",4500/*est*/),o("2 TB HDD",6500/*est*/),o("4 TB HDD",10500/*est*/)],
+ "Power supply":[o("550 W Bronze",4200/*est*/,{psu:550}),o("750 W Gold",8000/*est*/,{psu:750}),o("1000 W Gold",14000/*est*/,{psu:1000}),o("1200 W Platinum",24000/*est*/,{psu:1200})],
+ "Cabinet":[o("Airflow mid tower",4000/*est*/),o("Glass RGB mid tower",6500/*est*/),o("Full tower",11000/*est*/)],
+ "Case fans":[o("3 fan pack",1500/*est*/),o("3 RGB fan pack",3000/*est*/)],
+ "Monitor":[o("24 inch 1080p",10000/*est*/),o("27 inch 1440p",20000/*est*/),o("32 inch 4K",35000/*est*/)],
+ "Keyboard and mouse":[o("Office combo",900/*est*/),o("Gaming combo",2800/*est*/)],
+ "Speakers or headset":[o("Speakers",1200/*est*/),o("Gaming headset",2500/*est*/)],
+ "Wi-Fi and Bluetooth":[o("USB adapter",900/*est*/),o("PCIe card",2500/*est*/)],
+ "Webcam":[o("1080p webcam",2000/*est*/)],
+ "UPS":[o("1 kVA UPS",5500/*est*/)],
+ "Operating system":[o("Windows 11 Home licence",10000/*est*/),o("Ubuntu Linux install",0/*est*/)]
+};
+const EST=new Set(["B550 (AM4, DDR4)", "B760 (LGA1700, DDR4)", "B850 (AM5, DDR5)", "X870E (AM5, DDR5)", "B860 (LGA1851, DDR5)", "Z890 (LGA1851, DDR5)", "Air cooler", "240 mm liquid cooler", "360 mm liquid cooler", "64 GB DDR5", "500 GB NVMe SSD", "1 TB HDD", "2 TB HDD", "4 TB HDD", "550 W Bronze", "750 W Gold", "1000 W Gold", "1200 W Platinum", "Airflow mid tower", "Glass RGB mid tower", "Full tower", "3 fan pack", "3 RGB fan pack", "24 inch 1080p", "27 inch 1440p", "32 inch 4K", "Office combo", "Gaming combo", "Speakers", "Gaming headset", "USB adapter", "PCIe card", "1080p webcam", "1 kVA UPS", "Windows 11 Home licence", "Ubuntu Linux install"]);
+const picked={};
+let buildSum=0, buildText="";
+Object.entries(PARTS).forEach(([cat,list])=>{
+  const l=document.createElement("label"); l.textContent=cat;
+  const sel=document.createElement("select"); sel.add(new Option("Not selected",""));
+  list.forEach((x,i)=>sel.add(new Option(x.n+" · "+rs(x.p)+(EST.has(x.n)?" (est.)":""),i)));
+  sel.onchange=()=>{picked[cat]=list[sel.value]; build();};
+  l.append(sel); $("parts").append(l);
+});
+function build(){
+  const c=picked["Processor"],b=picked["Motherboard"],r=picked["RAM"],g=picked["Graphics card"],p=picked["Power supply"],w=[];
+  if(c&&b&&c.s!==b.s) w.push("Processor and motherboard sockets do not match.");
+  if(b&&r&&b.m!==r.m) w.push("This motherboard needs "+b.m+" RAM.");
+  const need=(c?c.w:0)+(g?g.w:0)+150;
+  if(p&&p.psu<need) w.push("Choose a power supply of at least "+need+" W.");
+  if(c&&c.nog&&!g) w.push("This processor needs a graphics card.");
+  if(c&&c.nc&&!picked["CPU cooler"]) w.push("This processor needs a CPU cooler.");
+  $("warn").replaceChildren(...w.map(t=>Object.assign(document.createElement("li"),{textContent:t})));
+  buildSum=0; const lines=[];
+  $("slots").replaceChildren(...Object.keys(PARTS).map(cat=>{
+    const x=picked[cat]; if(x){buildSum+=x.p; lines.push(cat+": "+x.n);}
+    return Object.assign(document.createElement("div"),{className:"slot"+(x?" on":""),textContent:x?x.n:cat});
+  }));
+  buildText=lines.join("; ")+(w.length?" | Check: "+w.join(" "):"");
+  $("buildTotal").textContent=rs(buildSum);
+}
+build();
+const custom=$("model").options.length;
+$("model").add(new Option("My custom build","custom"));
+function chosen(){
+  return $("model").value==="custom"?{name:"Custom build",price:buildSum,parts:buildText}:PCS[$("model").value];
+}
+$("useBuild").onclick=()=>{
+  if(!buildSum){$("warn").innerHTML="<li>Select at least one part first.</li>";return;}
+  $("model").value="custom"; total(); $("order").scrollIntoView();
+};
+function total(){
+  $("total").textContent="Total: "+rs(chosen().price*Math.max(1,Number($("qty").value)||1));
+  const pc=chosen();
+  $("wa").href="https://wa.me/919011038985?text="+encodeURIComponent("Hello Jay Chandra, I want: "+pc.name+($("model").value==="custom"?" ("+buildText+")":""));
+}
+$("parts").addEventListener("change",total);
+$("model").onchange = $("qty").oninput = total;
+total();
+
+let typer;
+const AREAS=["cpu","mb","cool","ram","gpu","ssd","hdd","psu","cab","f","mon","kb","spk","wifi","cam","ups","os"];
+const rig=document.querySelector(".rig");
+[["Teal","#38d6c4"],["Pink","#ff6ec7"],["Orange","#ff9f43"],["Green","#7ee060"],["Blue","#6aa8ff"]].forEach(([n,c])=>{
+  const b=Object.assign(document.createElement("button"),{type:"button",title:n});
+  b.setAttribute("aria-label",n+" lights"); b.style.background=c;
+  b.onclick=()=>document.documentElement.style.setProperty("--accent",c);
+  $("rgb").append(b);
+});
+function drawCase(){
+  clearInterval(typer);
+  [...$("slots").children].forEach((d,i)=>d.style.gridArea=AREAS[i]==="f"?"f2":AREAS[i]);
+  ["f1","f3"].forEach(a=>{const f=document.createElement("div");f.className="fan";f.style.gridArea=a;$("slots").append(f);});
+  rig.classList.remove("on"); $("screen").textContent="Add parts, then press Power on.";
+}
+$("parts").addEventListener("change",drawCase);
+drawCase();
+$("power").onclick=()=>{
+  const missing=["Processor","Motherboard","RAM","Power supply"].filter(k=>!picked[k]);
+  if(!picked["SSD"]&&!picked["Hard disk"]) missing.push("SSD or Hard disk");
+  const problems=[...$("warn").children].map(li=>li.textContent);
+  const ok=!missing.length&&!problems.length;
+  rig.classList.toggle("on",ok);
+  type(ok
+    ? "JAY CHANDRA BIOS\n"+picked["Processor"].n+"  OK\n"+picked["RAM"].n+"  OK\nSystem ready. Your build passed our basic check."
+    : "NO BOOT\n"+(missing.length?"Missing: "+missing.join(", ")+"\n":"")+problems.join("\n"));
+};
+function type(t){
+  clearInterval(typer);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){$("screen").textContent=t;return;}
+  let i=0; typer=setInterval(()=>{$("screen").textContent=t.slice(0,i+=2); if(i>=t.length) clearInterval(typer);},20);
+}
+
+const B=(cpu,board,cool,ram,gpu,ssd,psu)=>({"Processor":cpu,"Motherboard":board,"CPU cooler":cool,"RAM":ram,"Graphics card":gpu,"SSD":ssd,"Power supply":psu,"Cabinet":"Airflow mid tower"});
+const office=B("AMD Ryzen 5 9600X","B850 (AM5, DDR5)","Air cooler","16 GB DDR5",null,"500 GB NVMe SSD","550 W Bronze");
+const entry=B("AMD Ryzen 5 5600","B550 (AM4, DDR4)",null,"16 GB DDR4","Intel Arc B580","500 GB NVMe SSD","550 W Bronze");
+const mid=B("AMD Ryzen 5 9600X","B850 (AM5, DDR5)","Air cooler","16 GB DDR5","NVIDIA RTX 5060","1 TB NVMe SSD","750 W Gold");
+const high=B("AMD Ryzen 7 9800X3D","B850 (AM5, DDR5)","360 mm liquid cooler","32 GB DDR5","NVIDIA RTX 5070","2 TB NVMe SSD","750 W Gold");
+const ultra=B("AMD Ryzen 9 9950X3D","X870E (AM5, DDR5)","360 mm liquid cooler","64 GB DDR5","NVIDIA RTX 5080","2 TB NVMe SSD","1000 W Gold");
+const PLANS={work:[office],game:[entry,mid,high,ultra],create:[mid,high,ultra]};
+const cost=plan=>Object.entries(plan).reduce((t,[k,n])=>t+(n?PARTS[k].find(x=>x.n===n).p:0),0);
+$("find").addEventListener("submit",e=>{
+  e.preventDefault();
+  const list=PLANS[$("use").value], money=Number($("budget").value);
+  const plan=list.filter(p=>cost(p)<=money).pop();
+  if(!plan){$("found").textContent="Our smallest build for this starts around "+rs(cost(list[0]))+". Raise the budget, or call us on 90110 38985.";return;}
+  const selects=$("parts").querySelectorAll("select");
+  Object.keys(PARTS).forEach((cat,i)=>{
+    const at=PARTS[cat].findIndex(x=>x.n===plan[cat]);
+    selects[i].value=at<0?"":at; selects[i].onchange();
+  });
+  drawCase(); total();
+  $("found").textContent="Done! Your "+rs(cost(plan))+" PC is in the builder. Press Power on.";
+  $("power").scrollIntoView({block:"center"});
+});
+
+// Your own photos: put them next to index.html and list them here, e.g. "NVIDIA RTX 5060":"rtx5060.jpg"
+const PHOTOS={};
+const fan=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b0f19" stroke="currentColor" stroke-width="3"/><g class="blade"><circle cx="${x}" cy="${y}" r="${r}" fill="none"/>${[0,60,120,180,240,300].map(a=>`<path d="M${x} ${y}q${r*.1} ${-r*.6} ${r*.55} ${-r*.65}q0 ${r*.45} ${-r*.55} ${r*.65}z" fill="#9fadca" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="${r/5}" fill="currentColor"/>`;
+const box=(x,y,w,h,f="#2a3652")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="currentColor" stroke-width="2"/>`;
+const line=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
+const text=(t,y=82)=>`<text x="160" y="${y}" text-anchor="middle" fill="#eef2fb" font-size="20" font-weight="700" font-family="sans-serif">${t}</text>`;
+const pins=(x,y,n,g)=>Array.from({length:n},(_,i)=>`<rect x="${x+i*g}" y="${y}" width="6" height="12" fill="#e0b84c"/>`).join("");
+const ART={
+ "Processor":box(100,15,120,120)+pins(108,3,9,12)+pins(108,135,9,12)+box(125,40,70,70,"#9fadca"),
+ "Motherboard":box(85,5,150,140,"#173a34")+box(120,25,45,45,"#9fadca")+line("M180 20v60M192 20v60M204 20v60M100 100h110M100 118h80"),
+ "CPU cooler":fan(160,75,62),
+ "RAM":box(30,45,260,50)+[50,100,150,200,250].map(x=>box(x,55,22,28,"#0b0f19")).join("")+pins(40,95,24,10),
+ "Graphics card":box(16,22,290,106)+fan(95,75,42)+fan(220,75,42)+pins(50,128,9,12),
+ "SSD":box(40,50,240,50,"#173a34")+box(70,60,70,30,"#0b0f19")+box(160,60,70,30,"#0b0f19")+pins(284,58,1,0),
+ "Hard disk":box(95,8,130,134)+`<circle cx="160" cy="65" r="48" fill="#9fadca"/><circle cx="160" cy="65" r="10" fill="#0b0f19"/>`+line("M205 128L172 88"),
+ "Power supply":box(60,20,200,110)+fan(125,75,44)+text("PSU",82).replace('x="160"','x="215"'),
+ "Cabinet":box(95,4,130,142)+fan(160,42,27)+fan(160,108,27),
+ "Case fans":fan(65,75,45)+fan(160,75,45)+fan(255,75,45),
+ "Monitor":box(50,8,220,110,"#0b0f19")+line("M160 120v18M115 141h90"),
+ "Keyboard and mouse":box(20,45,215,70)+[0,1,2].map(r=>Array.from({length:9},(_,i)=>box(30+i*22,53+r*20,16,14,"#0b0f19")).join("")).join("")+box(255,45,45,70)+line("M277 52v18"),
+ "Speakers or headset":line("M95 90C95-5 225-5 225 90")+box(75,75,40,60)+box(205,75,40,60),
+ "Wi-Fi and Bluetooth":line("M100 65q60-55 120 0M125 90q35-32 70 0")+`<circle cx="160" cy="118" r="10" fill="currentColor"/>`,
+ "Webcam":`<circle cx="160" cy="68" r="55" fill="#2a3652" stroke="currentColor" stroke-width="3"/><circle cx="160" cy="68" r="28" fill="#0b0f19" stroke="#9fadca" stroke-width="6"/>`+line("M120 140h80"),
+ "UPS":box(90,15,140,120)+text("UPS",85)+line("M110 40h40"),
+ "Operating system":box(60,15,200,120,"#0b0f19")+line("M60 45h200")+text("OS",100)
+};
+function show(cat){
+  [...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.textContent===cat));
+  $("gpuGrid").replaceChildren(...PARTS[cat].map((part,i)=>{
+    const el=document.createElement("article"); el.className="card";
+    const art=PHOTOS[part.n]
+      ? `<img class="gpu" src="${PHOTOS[part.n]}" alt="${part.n}">`
+      : `<svg class="gpu" viewBox="0 0 320 150" role="img" aria-label="Illustration: ${cat}" style="color:var(--accent)">${ART[cat]}</svg>`;
+    el.innerHTML=`${art}<h3>${part.n}</h3><div class="price">${rs(part.p)}${EST.has(part.n)?" <small>(est.)</small>":""}</div><button type="button">Add to my PC</button>`;
+    el.querySelector("button").onclick=()=>{
+      const sel=$("parts").querySelectorAll("select")[Object.keys(PARTS).indexOf(cat)];
+      sel.value=i; sel.onchange(); drawCase(); total(); level(); $("build").scrollIntoView();
+    };
+    return el;
+  }));
+}
+Object.keys(PARTS).forEach(cat=>{
+  const t=Object.assign(document.createElement("button"),{type:"button",textContent:cat});
+  t.onclick=()=>show(cat); $("tabs").append(t);
+});
+show("Graphics card");
+function level(){
+  const n=Object.values(picked).filter(Boolean).length, all=Object.keys(PARTS).length;
+  $("xpbar").style.width=(n/all*100)+"%";
+  $("xp").textContent="Level "+n+" of "+all+(n===0?" · Add your first part":n<6?" · Rookie":n<12?" · Pro":" · Next Level!");
+}
+$("parts").addEventListener("change",level);
+$("find").addEventListener("submit",level);
+level();
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  data["PC model"] = chosen().name;
+  if ($("model").value === "custom") data["Parts"] = buildText;
+  data["Total"] = $("total").textContent.replace("Total: ", "");
+  data._subject = "New PC order: " + data["PC model"];
+  $("send").disabled = true;
+  $("status").textContent = "Sending your order…";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify(data)});
+    const out = await res.json();
+    if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
+    $("status").textContent = "Order sent. We will contact you to confirm it.";
+    e.target.reset(); total();
+  } catch (err) {
+    const text = Object.entries(data).filter(([k]) => k[0] !== "_").map(([k, v]) => k + ": " + v).join("\n");
+    $("status").textContent = "The order was not sent. Please email these details to " + EMAIL + ":\n\n" + text;
+  }
+  $("send").disabled = false;
+});
+</script>
+</body>
+</html>
